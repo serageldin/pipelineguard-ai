@@ -16,3 +16,13 @@ REFERENCE_DATE = "2026-12-01"
 
 N_CUSTOMERS = 100
 N_ORDERS = 500
+
+PIPELINE_NAME = "orders_etl"
+LOG_FILE = LOG_DIR / "orders_etl.log"
+
+# Fixed rates so results are reproducible
+EXCHANGE_RATES = {
+    "GBP": 1.00,
+    "USD": 0.79,
+    "EUR": 0.86,
+}
