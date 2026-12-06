@@ -1,0 +1,15 @@
+{
+  "scenario_id": "SC01",
+  "category": "schema_change",
+  "incident": "Daily sales revenue is reporting as zero despite orders being placed.",
+  "expected_root_cause": "SCHEMA_CHANGE",
+  "expected_stage": "transform",
+  "affected_column": "amount",
+  "replacement_column": "order_total",
+  "expected_recommendation": "Update the transformation column mapping from 'amount' to 'order_total' and rerun the pipeline.",
+  "required_evidence": [
+    "pipeline_log_warning_amount_missing",
+    "source_schema_shows_order_total"
+  ],
+  "expected_steps": 5
+}
