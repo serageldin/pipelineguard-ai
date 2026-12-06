@@ -21,6 +21,10 @@ def run_scenario(scenario_id):
     print(f"Incident: {scenario['incident']}")
     print("-" * 60)
 
+    if not scenario.get("run_pipeline", True):
+        print("Pipeline did not run for this scenario.")
+        return {"status": "not_run"}
+
     return orders_etl.run()
 
 

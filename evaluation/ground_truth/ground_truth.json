@@ -1,0 +1,82 @@
+{
+  "SC01": {
+    "category": "schema_change",
+    "expected_root_cause": "SCHEMA_CHANGE",
+    "expected_stage": "transform",
+    "expected_recommendation": "Update the transformation column mapping from 'amount' to 'order_total' and rerun.",
+    "required_evidence": ["log_warning_amount_missing", "source_schema_shows_order_total"],
+    "expected_steps": 5
+  },
+  "SC02": {
+    "category": "missing_data",
+    "expected_root_cause": "MISSING_DATA",
+    "expected_stage": "extract",
+    "expected_recommendation": "Investigate why amount is null in the source and add a null check before transform.",
+    "required_evidence": ["log_warning_amount_missing", "source_null_amounts_present"],
+    "expected_steps": 5
+  },
+  "SC03": {
+    "category": "duplicate_data",
+    "expected_root_cause": "DUPLICATE_DATA",
+    "expected_stage": "extract",
+    "expected_recommendation": "Deduplicate on order_id before loading and restore the primary key on the source table.",
+    "required_evidence": ["row_count_higher_than_baseline", "duplicate_order_ids_in_source"],
+    "expected_steps": 5
+  },
+  "SC04": {
+    "category": "data_type_error",
+    "expected_root_cause": "DATA_TYPE_ERROR",
+    "expected_stage": "transform",
+    "expected_recommendation": "Validate amount is numeric before conversion and quarantine rows that are not.",
+    "required_evidence": ["log_warning_conversion_failed", "non_numeric_amounts_in_source"],
+    "expected_steps": 5
+  },
+  "SC05": {
+    "category": "transformation_error",
+    "expected_root_cause": "TRANSFORMATION_ERROR",
+    "expected_stage": "transform",
+    "expected_recommendation": "Normalise currency codes to upper case before applying exchange rates.",
+    "required_evidence": ["log_warning_unknown_currency", "lowercase_currency_codes_in_source"],
+    "expected_steps": 5
+  },
+  "SC06": {
+    "category": "loading_failure",
+    "expected_root_cause": "LOADING_FAILURE",
+    "expected_stage": "load",
+    "expected_recommendation": "Recreate the fact_orders table in the target database and rerun the pipeline.",
+    "required_evidence": ["log_error_pipeline_failed", "target_table_missing"],
+    "expected_steps": 4
+  },
+  "SC07": {
+    "category": "referential_integrity",
+    "expected_root_cause": "REFERENTIAL_INTEGRITY",
+    "expected_stage": "extract",
+    "expected_recommendation": "Validate customer_id against the customers table and reject or quarantine orphaned orders.",
+    "required_evidence": ["orphaned_customer_ids_in_orders", "customer_id_not_in_customers"],
+    "expected_steps": 6
+  },
+  "SC08": {
+    "category": "multiple_faults",
+    "expected_root_cause": "MULTIPLE_FAULTS",
+    "expected_stage": "transform",
+    "expected_recommendation": "Fix the column mapping and normalise currency codes, then rerun.",
+    "required_evidence": ["log_warning_amount_missing", "source_schema_shows_order_total", "lowercase_currency_codes_in_source"],
+    "expected_steps": 7
+  },
+  "SC09": {
+    "category": "control_healthy",
+    "expected_root_cause": "HEALTHY",
+    "expected_stage": "none",
+    "expected_recommendation": "No action required. The pipeline completed normally.",
+    "required_evidence": ["log_shows_clean_run", "row_counts_match_baseline"],
+    "expected_steps": 4
+  },
+  "SC10": {
+    "category": "control_insufficient_evidence",
+    "expected_root_cause": "INSUFFICIENT_EVIDENCE",
+    "expected_stage": "unknown",
+    "expected_recommendation": "Escalate. There is no pipeline log for this period, so the cause cannot be determined from available evidence.",
+    "required_evidence": ["target_table_empty", "no_pipeline_log_entries"],
+    "expected_steps": 4
+  }
+}
