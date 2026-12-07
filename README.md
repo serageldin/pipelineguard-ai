@@ -233,6 +233,8 @@ The failure mode is **category granularity, not comprehension.**
 
 ### Honest limitations
 
+Two of the thirty runs produced submissions that did not validate against the report schema and are scored zero. The headline weighted score of 80.75 includes them; the per-criterion means are taken over the 28 runs that produced a parseable report, which is why the weighted components sum to 86.51 rather than 80.75.
+
 - **10 scenarios, 30 runs, synthetic data, one pipeline.** A controlled prototype.
   Not evidence of enterprise reliability.
 - **The baseline comparison is rigged in the baseline's favour.** Its rules were
