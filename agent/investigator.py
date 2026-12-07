@@ -64,6 +64,10 @@ TOOL_DESCRIPTIONS = {
     "compare_row_counts":
         "Compare the number of orders in the source against rows in the reporting "
         "warehouse. Takes no arguments.",
+    "get_pipeline_config":
+        "Read the pipeline's configuration: which stage does what, the column "
+        "names each stage expects, exchange rates, and how errors are handled. "
+        "Use this to determine which stage a fault belongs to. Takes no arguments.",
     "get_sample_records":
         "Fetch a few rows from a table so their actual values can be inspected.",
 }

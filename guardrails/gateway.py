@@ -38,6 +38,10 @@ class CompareRowCountsArgs(StrictArgs):
     pass
 
 
+class PipelineConfigArgs(StrictArgs):
+    pass
+
+
 class SampleArgs(StrictArgs):
     database: DatabaseName
     table: str = Field(min_length=1, max_length=64)
@@ -47,6 +51,7 @@ class SampleArgs(StrictArgs):
 # The allowlist. Nothing outside this dictionary can be executed.
 TOOL_REGISTRY = {
     "read_pipeline_logs": (inv.read_pipeline_logs, ReadLogsArgs),
+    "get_pipeline_config": (inv.get_pipeline_config, PipelineConfigArgs),
     "list_tables": (inv.list_tables, ListTablesArgs),
     "inspect_schema": (inv.inspect_schema, InspectSchemaArgs),
     "query_database": (inv.query_database, QueryArgs),

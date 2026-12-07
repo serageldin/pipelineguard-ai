@@ -150,3 +150,6 @@ def get_sample_records(database, table, limit=5):
     rows = conn.execute(f"SELECT * FROM {table} LIMIT {limit}").fetchall()
     conn.close()
     return {"database": database, "table": table, "rows": [dict(r) for r in rows]}
+def get_pipeline_config():
+    """Read the pipeline's configuration: stages, column mappings and settings."""
+    return config.PIPELINE_CONFIG

@@ -68,3 +68,9 @@ def test_unknown_database_is_rejected():
 def test_unknown_table_is_rejected():
     with pytest.raises(inv.ToolError):
         inv.inspect_schema("source", "ground_truth")
+
+def test_pipeline_config_is_readable():
+    cfg = inv.get_pipeline_config()
+    assert cfg["transform"]["source_amount_column"] == "amount"
+    assert cfg["load"]["table"] == "fact_orders"
+    assert cfg["stages"] == ["extract", "transform", "load"]

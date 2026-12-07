@@ -42,23 +42,28 @@ def extract(logger):
 
 
 def transform(rows, logger):
-    """Convert every amount into GBP."""
+    """Convert every amount into GBP, using the column mapping from config."""
+    tf = config.PIPELINE_CONFIG["transform"]
+    amount_col = tf["source_amount_column"]
+    currency_col = tf["source_currency_column"]
+    rates = tf["exchange_rates"]
+
     out = []
     missing_amount = 0
     unknown_currency = 0
 
     for row in rows:
-        amount = row.get("amount")
+        amount = row.get(amount_col)
         if amount is None:
             missing_amount += 1
             amount = 0.0
 
-        currency = row.get("currency", "GBP")
-        if currency not in config.EXCHANGE_RATES:
+        currency = row.get(currency_col, "GBP")
+        if currency not in rates:
             unknown_currency += 1
             rate = 1.0
         else:
-            rate = config.EXCHANGE_RATES[currency]
+            rate = rates[currency]
 
         try:
             amount_gbp = round(float(amount) * rate, 2)
@@ -78,7 +83,8 @@ def transform(rows, logger):
 
     if missing_amount:
         logger.warning(
-            f"Column 'amount' missing or null on {missing_amount} rows, defaulted to 0.00"
+            f"Column '{amount_col}' missing or null on {missing_amount} rows, "
+            f"defaulted to 0.00"
         )
     if unknown_currency:
         logger.warning(
@@ -92,11 +98,12 @@ def transform(rows, logger):
 def load(rows, logger):
     """Write the transformed rows into the reporting warehouse."""
     loaded_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    target = config.PIPELINE_CONFIG["load"]["table"]
 
     conn = sqlite3.connect(config.TARGET_DB)
-    conn.execute("DELETE FROM fact_orders")
+    conn.execute(f"DELETE FROM {target}")
     conn.executemany(
-        "INSERT INTO fact_orders VALUES (?,?,?,?,?,?)",
+        f"INSERT INTO {target} VALUES (?,?,?,?,?,?)",
         [
             (
                 r["order_id"], r["customer_id"], r["order_date"],
@@ -107,13 +114,13 @@ def load(rows, logger):
     )
     conn.commit()
 
-    count = conn.execute("SELECT COUNT(*) FROM fact_orders").fetchone()[0]
+    count = conn.execute(f"SELECT COUNT(*) FROM {target}").fetchone()[0]
     revenue = conn.execute(
-        "SELECT COALESCE(SUM(amount_gbp), 0) FROM fact_orders WHERE status = 'completed'"
+        f"SELECT COALESCE(SUM(amount_gbp), 0) FROM {target} WHERE status = 'completed'"
     ).fetchone()[0]
     conn.close()
 
-    logger.info(f"Loaded {count} rows into fact_orders")
+    logger.info(f"Loaded {count} rows into {target}")
     logger.info(f"Reported completed revenue: GBP {revenue:,.2f}")
     return count, revenue
 

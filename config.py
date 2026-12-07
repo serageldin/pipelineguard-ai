@@ -44,3 +44,29 @@ AGENT_MODEL = "claude-haiku-5-5"
 EVAL_MODEL = "claude-sonnet-5-5"
 
 AGENT_MAX_TOKENS = 2000
+# The pipeline's own configuration. Both the pipeline and the agent's
+# get_pipeline_config tool read this, so the tool cannot report a mapping
+# that differs from what actually runs.
+PIPELINE_CONFIG = {
+    "pipeline": PIPELINE_NAME,
+    "stages": ["extract", "transform", "load"],
+    "extract": {
+        "database": "source",
+        "table": "orders",
+        "query": "SELECT * FROM orders",
+    },
+    "transform": {
+        "source_amount_column": "amount",
+        "target_amount_column": "amount_gbp",
+        "source_currency_column": "currency",
+        "exchange_rates": EXCHANGE_RATES,
+        "on_missing_amount": "substitute 0.00 and log a warning",
+        "on_unknown_currency": "apply rate 1.00 and log a warning",
+        "on_non_numeric_amount": "substitute 0.00 and log a warning",
+    },
+    "load": {
+        "database": "target",
+        "table": "fact_orders",
+        "mode": "full_reload",
+    },
+}
