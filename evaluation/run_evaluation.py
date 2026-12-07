@@ -18,8 +18,6 @@ from evaluation import scorer
 from faults import run_scenario, scenarios
 
 RESULTS_DIR = config.PROJECT_ROOT / "evaluation/results"
-RUNS_PATH = RESULTS_DIR / "runs.jsonl"
-SUMMARY_PATH = RESULTS_DIR / "summary.json"
 
 
 def _git(*args):
@@ -32,11 +30,12 @@ def _git(*args):
         return "unavailable"
 
 
-def run_metadata(model, scenario_ids, runs_each):
+def run_metadata(model, scenario_ids, runs_each, use_baseline=False):
     import hashlib
     return {
         "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "model": model,
+        "system": "rule-based-baseline" if use_baseline else "llm-agent",
+        "model": "none" if use_baseline else model,
         "scenarios": scenario_ids,
         "runs_per_scenario": runs_each,
         "max_steps": config.MAX_STEPS,
@@ -51,7 +50,7 @@ def run_metadata(model, scenario_ids, runs_each):
     }
 
 
-def one_run(scenario_id, run_index, model, ground_truth):
+def one_run(scenario_id, run_index, model, ground_truth, use_baseline=False):
     """Reset, inject, run the pipeline, investigate, score."""
     started = time.monotonic()
 
@@ -61,12 +60,21 @@ def one_run(scenario_id, run_index, model, ground_truth):
     for attempt in range(2):
         try:
             run_scenario.run_scenario(scenario_id)
-            result = investigate(
-                scenarios.ALL_SCENARIOS[scenario_id]["incident"],
-                scenario_id=scenario_id,
-                model=model,
-                verbose=False,
-            )
+
+            if use_baseline:
+                from evaluation.baseline import diagnose
+                result = diagnose(
+                    scenarios.ALL_SCENARIOS[scenario_id]["incident"],
+                    scenario_id=scenario_id,
+                )
+            else:
+                result = investigate(
+                    scenarios.ALL_SCENARIOS[scenario_id]["incident"],
+                    scenario_id=scenario_id,
+                    model=model,
+                    verbose=False,
+                )
+
             attempts.append({"attempt": attempt + 1, "outcome": "ok"})
             break
         except Exception as exc:
@@ -82,7 +90,7 @@ def one_run(scenario_id, run_index, model, ground_truth):
     record = {
         "scenario_id": scenario_id,
         "run_index": run_index,
-        "model": model,
+        "model": "rule-based-baseline" if use_baseline else model,
         "wall_seconds": round(time.monotonic() - started, 2),
         "attempts": attempts,
     }
@@ -105,14 +113,12 @@ def one_run(scenario_id, run_index, model, ground_truth):
         "diagnosis_raw": result["diagnosis_raw"],
         "diagnosis_valid": result["diagnosis_valid"],
         "validation_errors": result["validation_errors"],
+        "stop_reason": result.get("stop_reason"),
         "forced_conclusion": result["forced_conclusion"],
         "input_tokens": result["input_tokens"],
         "output_tokens": result["output_tokens"],
         "report": result["report"],
         "score": scorer.score_run(result, truth) if truth else None,
-        "stop_reason": result.get("stop_reason"),
-        "validation_errors": result["validation_errors"],
-        
     })
     return record
 
@@ -227,6 +233,8 @@ def main():
                         help="'scored', 'scratch', or a comma-separated list")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--model", default=None)
+    parser.add_argument("--baseline", action="store_true",
+                        help="Run the rule-based baseline instead of the agent.")
     parser.add_argument("--out", default=None,
                         help="Filename stem for results. Default 'runs'.")
     args = parser.parse_args()
@@ -245,7 +253,7 @@ def main():
     runs_path = RESULTS_DIR / f"{stem}.jsonl"
     summary_path = RESULTS_DIR / f"{stem}_summary.json"
 
-    meta = run_metadata(model, scenario_ids, args.runs)
+    meta = run_metadata(model, scenario_ids, args.runs, args.baseline)
     if not meta["working_tree_clean"]:
         print("WARNING: working tree is not clean. "
               "The protocol requires a recorded commit.\n")
@@ -263,7 +271,8 @@ def main():
             print(f"  {label:<24}", end="", flush=True)
 
             record = one_run(scenario_id, run_index, model,
-                             scorer.load_ground_truth())
+                             scorer.load_ground_truth(),
+                             use_baseline=args.baseline)
             records.append(record)
 
             with runs_path.open("a") as fh:

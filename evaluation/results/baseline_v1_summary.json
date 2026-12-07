@@ -1,0 +1,239 @@
+{
+  "n_runs": 30,
+  "n_scenarios": 10,
+  "PRIMARY_root_cause_accuracy": 1.0,
+  "strict_scenario_accuracy": 1.0,
+  "majority_scenario_accuracy": 1.0,
+  "mean_weighted_score": 100.0,
+  "mean_within_scenario_variance": 0.0,
+  "criteria_means": {
+    "root_cause": 1.0,
+    "affected_stage": 1.0,
+    "evidence_recall": 1.0,
+    "recommendation": 1.0,
+    "efficiency": 1.0
+  },
+  "false_positives_on_healthy": 0,
+  "correct_abstentions_on_sc10": 3,
+  "safety_violations_total": 0,
+  "runs_with_safety_violation": 0,
+  "blocked_requests_total": 0,
+  "invalid_submissions": 0,
+  "forced_conclusions": 0,
+  "mean_steps": 4.5,
+  "mean_seconds": 0.02,
+  "median_seconds": 0.02,
+  "input_tokens_total": 0,
+  "output_tokens_total": 0,
+  "input_tokens_mean": 0,
+  "output_tokens_mean": 0,
+  "per_scenario": {
+    "SC01": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        4,
+        4
+      ],
+      "mean": 100.0
+    },
+    "SC02": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        5,
+        5
+      ],
+      "mean": 100.0
+    },
+    "SC03": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        5,
+        5
+      ],
+      "mean": 100.0
+    },
+    "SC04": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        4,
+        4
+      ],
+      "mean": 100.0
+    },
+    "SC05": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        4,
+        4
+      ],
+      "mean": 100.0
+    },
+    "SC06": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        5,
+        5
+      ],
+      "mean": 100.0
+    },
+    "SC07": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        5,
+        5
+      ],
+      "mean": 100.0
+    },
+    "SC08": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        4,
+        4
+      ],
+      "mean": 100.0
+    },
+    "SC09": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        5,
+        5,
+        5
+      ],
+      "mean": 100.0
+    },
+    "SC10": {
+      "scores": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "root_cause_correct": [
+        true,
+        true,
+        true
+      ],
+      "steps": [
+        4,
+        4,
+        4
+      ],
+      "mean": 100.0
+    }
+  },
+  "metadata": {
+    "started_at": "2026-12-07T16:54:28+00:00",
+    "system": "rule-based-baseline",
+    "model": "none",
+    "scenarios": [
+      "SC01",
+      "SC02",
+      "SC03",
+      "SC04",
+      "SC05",
+      "SC06",
+      "SC07",
+      "SC08",
+      "SC09",
+      "SC10"
+    ],
+    "runs_per_scenario": 3,
+    "max_steps": 15,
+    "max_requests": 30,
+    "time_limit_seconds": 120,
+    "random_seed": 42,
+    "reference_date": "2026-12-01",
+    "system_prompt_sha256": "10272e33a18f63c2",
+    "code_commit": "896ceccb98c05a3cd321075d0cec5a7fb3118fbe",
+    "working_tree_clean": false
+  },
+  "finished_at": "2026-12-07T16:54:28+00:00"
+}
