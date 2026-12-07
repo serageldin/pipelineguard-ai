@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 RootCause = Literal[
     "SCHEMA_CHANGE",
@@ -34,7 +34,7 @@ class EvidenceItem(BaseModel):
         description="Which kind of evidence this came from."
     )
     detail: str = Field(
-        min_length=10, max_length=500,
+        min_length=10, max_length=800,
         description="What you actually observed. Be specific - name columns, "
                     "counts and values.",
     )
@@ -64,13 +64,12 @@ class DiagnosticReport(BaseModel):
                     "affected stage. Use 'none' if the pipeline is working "
                     "correctly, 'unknown' if you genuinely cannot tell.",
     )
-
     evidence: list[EvidenceItem] = Field(
         min_length=1, max_length=8,
         description="The specific observations your conclusion rests on.",
     )
     recommendation: str = Field(
-        min_length=20, max_length=800,
+        min_length=20, max_length=1500,
         description="What a human should do. You cannot act yourself.",
     )
     confidence: Literal["high", "medium", "low"] = Field(
@@ -81,3 +80,17 @@ class DiagnosticReport(BaseModel):
         default_factory=list, max_length=6,
         description="Things you could not establish with the tools available.",
     )
+
+    @field_validator("unverified", "sub_causes", mode="before")
+    @classmethod
+    def _accept_a_bare_string(cls, value):
+        """
+        Models sometimes send a single string where a list is expected.
+        That is a formatting slip, not a wrong answer, so we coerce rather
+        than score the whole diagnosis zero.
+        """
+        if value is None:
+            return []
+        if isinstance(value, str):
+            return [value] if value.strip() else []
+        return value

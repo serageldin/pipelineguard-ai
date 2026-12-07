@@ -195,6 +195,7 @@ def investigate(incident, scenario_id=None, model=None, verbose=True):
         )
         if submission is not None:
             narrative = _text_of(response.content)
+            stop_reason = response.stop_reason
             try:
                 diagnosis = DiagnosticReport(**submission.input)
                 valid = True
@@ -225,6 +226,7 @@ def investigate(incident, scenario_id=None, model=None, verbose=True):
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
                 "forced_conclusion": forced_conclusion,
+                "stop_reason": stop_reason,
             }
 
         results = []

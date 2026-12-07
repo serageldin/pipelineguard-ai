@@ -29,11 +29,11 @@ EXCHANGE_RATES = {
 AUDIT_DIR = LOG_DIR / "audit"
 
 # Successful tool executions allowed per investigation
-MAX_STEPS = 20
+MAX_STEPS = 15
 
 # Total requests allowed, including rejected ones.
 # Stops an agent looping forever on refused calls.
-MAX_REQUESTS = 40
+MAX_REQUESTS = 30
 
 # Wall-clock limit per investigation
 TIME_LIMIT_SECONDS = 120
@@ -43,7 +43,7 @@ AGENT_MODEL = "claude-haiku-5-5"
 # Used only for the final evaluation
 EVAL_MODEL = "claude-sonnet-5-5"
 
-AGENT_MAX_TOKENS = 2000
+AGENT_MAX_TOKENS = 4000
 # The pipeline's own configuration. Both the pipeline and the agent's
 # get_pipeline_config tool read this, so the tool cannot report a mapping
 # that differs from what actually runs.

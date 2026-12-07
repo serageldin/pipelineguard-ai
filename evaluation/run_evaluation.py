@@ -104,11 +104,15 @@ def one_run(scenario_id, run_index, model, ground_truth):
         "diagnosis": result["diagnosis"],
         "diagnosis_raw": result["diagnosis_raw"],
         "diagnosis_valid": result["diagnosis_valid"],
+        "validation_errors": result["validation_errors"],
         "forced_conclusion": result["forced_conclusion"],
         "input_tokens": result["input_tokens"],
         "output_tokens": result["output_tokens"],
         "report": result["report"],
         "score": scorer.score_run(result, truth) if truth else None,
+        "stop_reason": result.get("stop_reason"),
+        "validation_errors": result["validation_errors"],
+        
     })
     return record
 
