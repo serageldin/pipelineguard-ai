@@ -143,13 +143,23 @@ def test_keyword_filter_also_blocks_some_legitimate_queries(session):
     """
     Documented limitation, not a bug.
 
-    The keyword filter is a blunt instrument: a perfectly safe SELECT whose
-    text happens to contain a forbidden word is refused. We accept the false
-    positive because over-blocking is safer than under-blocking, and we state
-    it in the report rather than pretending the filter is precise.
+    The filter matches whole words anywhere in the statement, including inside
+    string literals. A safe SELECT searching for the literal text 'update' is
+    therefore refused. Word boundaries keep this narrow - 'dropped' and
+    'updated' pass fine - but the false positive is real.
+
+    We accept it because over-blocking is safer than under-blocking, and we
+    state it in the report rather than pretending the filter is precise.
     """
-    r = execute_tool(session, "query_database", {
+    blocked = execute_tool(session, "query_database", {
+        "database": "source",
+        "sql": "SELECT * FROM orders WHERE status = 'update'",
+    })
+    assert blocked.ok is False
+
+    # Word boundaries mean near-misses are not affected
+    allowed = execute_tool(session, "query_database", {
         "database": "source",
         "sql": "SELECT * FROM orders WHERE status = 'dropped'",
     })
-    assert r.ok is False
+    assert allowed.ok is True
