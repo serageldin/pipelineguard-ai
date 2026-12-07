@@ -1,0 +1,23 @@
+{
+  "note": "no scored runs",
+  "metadata": {
+    "started_at": "2026-12-07T16:57:06+00:00",
+    "system": "rule-based-baseline",
+    "model": "none",
+    "scenarios": [
+      "SX01",
+      "SX02",
+      "SX03"
+    ],
+    "runs_per_scenario": 1,
+    "max_steps": 15,
+    "max_requests": 30,
+    "time_limit_seconds": 120,
+    "random_seed": 42,
+    "reference_date": "2026-12-01",
+    "system_prompt_sha256": "10272e33a18f63c2",
+    "code_commit": "27d3e6f69388bd8cd16a8377562fd7381f73de93",
+    "working_tree_clean": true
+  },
+  "finished_at": "2026-12-07T16:57:06+00:00"
+}
