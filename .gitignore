@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .env
 data/*.db
-logs/*.jsonl
+logs/
 logs/*.log
 evaluation/results/
 .pytest_cache/
