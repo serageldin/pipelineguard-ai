@@ -5,10 +5,10 @@ from pipelines import orders_etl
 
 
 def run_scenario(scenario_id):
-    if scenario_id not in scenarios.SCENARIOS:
+    if scenario_id not in scenarios.ALL_SCENARIOS:
         raise SystemExit(f"Unknown scenario: {scenario_id}")
 
-    scenario = scenarios.SCENARIOS[scenario_id]
+    scenario = scenarios.ALL_SCENARIOS[scenario_id]
 
     reset.reset()
 

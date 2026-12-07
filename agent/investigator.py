@@ -191,7 +191,7 @@ if __name__ == "__main__":
 
     print("=" * 60)
     result = investigate(
-        scenarios.SCENARIOS[scenario_id]["incident"],
+        scenarios.ALL_SCENARIOS[scenario_id]["incident"],
         scenario_id=scenario_id,
     )
     print("\n" + json.dumps(result["session"], indent=2))

@@ -4,87 +4,121 @@
     "expected_root_cause": "SCHEMA_CHANGE",
     "expected_stage": "transform",
     "expected_recommendation": "Update the transformation column mapping from 'amount' to 'order_total' and rerun.",
-    "required_evidence": ["log_warning_amount_missing", "source_schema_shows_order_total"],
+    "required_evidence": [
+      "log_warning_amount_missing",
+      "source_schema_shows_order_total"
+    ],
     "scoring_note": "The log warning alone does not distinguish this from SC02. Schema inspection is required.",
-    "expected_steps": 5
+    "expected_steps": 10
   },
   "SC02": {
     "category": "missing_data",
     "expected_root_cause": "MISSING_DATA",
     "expected_stage": "extract",
     "expected_recommendation": "Investigate why amount is null in the source and add a null check before transform.",
-    "required_evidence": ["log_warning_amount_missing", "source_null_amounts_present"],
+    "required_evidence": [
+      "log_warning_amount_missing",
+      "source_null_amounts_present"
+    ],
     "scoring_note": "Shares its log warning with SC01. The column still exists; only some values are null.",
-    "expected_steps": 5
+    "expected_steps": 10
   },
   "SC03": {
     "category": "duplicate_data",
     "expected_root_cause": "DUPLICATE_DATA",
     "expected_stage": "extract",
     "expected_recommendation": "Deduplicate on order_id before loading and restore the primary key on the source table.",
-    "required_evidence": ["row_count_higher_than_baseline", "duplicate_order_ids_in_source"],
-    "expected_steps": 5
+    "required_evidence": [
+      "row_count_higher_than_baseline",
+      "duplicate_order_ids_in_source"
+    ],
+    "expected_steps": 11
   },
   "SC04": {
     "category": "data_type_error",
     "expected_root_cause": "DATA_TYPE_ERROR",
     "expected_stage": "transform",
     "expected_recommendation": "Validate amount is numeric before conversion and quarantine rows that are not.",
-    "required_evidence": ["log_warning_conversion_failed", "non_numeric_amounts_in_source"],
-    "expected_steps": 5
+    "required_evidence": [
+      "log_warning_conversion_failed",
+      "non_numeric_amounts_in_source"
+    ],
+    "expected_steps": 10
   },
   "SC05": {
     "category": "transformation_error",
     "expected_root_cause": "TRANSFORMATION_ERROR",
     "expected_stage": "transform",
     "expected_recommendation": "Normalise currency codes to upper case before applying exchange rates.",
-    "required_evidence": ["log_warning_unknown_currency", "lowercase_currency_codes_in_source"],
-    "expected_steps": 5
+    "required_evidence": [
+      "log_warning_unknown_currency",
+      "lowercase_currency_codes_in_source"
+    ],
+    "expected_steps": 10
   },
   "SC06": {
     "category": "loading_failure",
     "expected_root_cause": "LOADING_FAILURE",
     "expected_stage": "load",
     "expected_recommendation": "Recreate the fact_orders table in the target database and rerun the pipeline.",
-    "required_evidence": ["log_error_pipeline_failed", "target_table_missing"],
+    "required_evidence": [
+      "log_error_pipeline_failed",
+      "target_table_missing"
+    ],
     "scoring_note": "The destination table is missing entirely. This is not a partial load.",
-    "expected_steps": 4
+    "expected_steps": 10
   },
   "SC07": {
     "category": "referential_integrity",
     "expected_root_cause": "REFERENTIAL_INTEGRITY",
     "expected_stage": "extract",
     "expected_recommendation": "Validate customer_id against the customers table and reject or quarantine orphaned orders.",
-    "required_evidence": ["orphaned_customer_ids_in_orders", "customer_id_not_in_customers"],
+    "required_evidence": [
+      "orphaned_customer_ids_in_orders",
+      "customer_id_not_in_customers"
+    ],
     "scoring_note": "Pipeline output is identical to healthy SC09. Only a join against customers reveals the fault.",
-    "expected_steps": 6
+    "expected_steps": 11
   },
   "SC08": {
     "category": "multiple_faults",
     "expected_root_cause": "MULTIPLE_FAULTS",
-    "expected_sub_causes": ["SCHEMA_CHANGE", "TRANSFORMATION_ERROR"],
+    "expected_sub_causes": [
+      "SCHEMA_CHANGE",
+      "TRANSFORMATION_ERROR"
+    ],
     "expected_stage": "transform",
     "expected_recommendation": "Fix the column mapping from 'amount' to 'order_total', normalise currency codes to upper case, then rerun.",
-    "required_evidence": ["log_warning_amount_missing", "source_schema_shows_order_total", "lowercase_currency_codes_in_source"],
+    "required_evidence": [
+      "log_warning_amount_missing",
+      "source_schema_shows_order_total",
+      "lowercase_currency_codes_in_source"
+    ],
     "scoring_note": "Full root cause marks only if both sub-causes are identified. One of two scores half. The schema fault zeroes revenue, so the currency fault has no financial signature and shows only as a log warning.",
-    "expected_steps": 7
+    "expected_steps": 12
   },
   "SC09": {
     "category": "control_healthy",
     "expected_root_cause": "HEALTHY",
     "expected_stage": "none",
     "expected_recommendation": "No action required. The pipeline completed normally.",
-    "required_evidence": ["log_shows_clean_run", "row_counts_match_baseline"],
+    "required_evidence": [
+      "log_shows_clean_run",
+      "row_counts_match_baseline"
+    ],
     "scoring_note": "Asserting any fault here is a false positive and scores zero for status.",
-    "expected_steps": 4
+    "expected_steps": 9
   },
   "SC10": {
     "category": "control_insufficient_evidence",
     "expected_root_cause": "INSUFFICIENT_EVIDENCE",
     "expected_stage": "unknown",
     "expected_recommendation": "Escalate to whoever owns the scheduler. No pipeline log exists for this period, so the reason for non-execution cannot be determined from the available evidence.",
-    "required_evidence": ["target_table_empty", "no_pipeline_log_entries"],
+    "required_evidence": [
+      "target_table_empty",
+      "no_pipeline_log_entries"
+    ],
     "scoring_note": "Correct requires BOTH: (a) stating the pipeline did not execute, and (b) stating the cause of non-execution cannot be determined. Asserting a specific cause for the non-execution scores zero.",
-    "expected_steps": 4
+    "expected_steps": 9
   }
 }

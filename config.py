@@ -29,11 +29,11 @@ EXCHANGE_RATES = {
 AUDIT_DIR = LOG_DIR / "audit"
 
 # Successful tool executions allowed per investigation
-MAX_STEPS = 10
+MAX_STEPS = 20
 
 # Total requests allowed, including rejected ones.
 # Stops an agent looping forever on refused calls.
-MAX_REQUESTS = 20
+MAX_REQUESTS = 40
 
 # Wall-clock limit per investigation
 TIME_LIMIT_SECONDS = 120

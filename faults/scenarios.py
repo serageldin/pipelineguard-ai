@@ -103,6 +103,32 @@ def sc08_multiple_faults():
     sc01_schema_change()
 
 
+# ------------------------------------------------- scratch (never scored)
+
+def sx01_status_case_change():
+    """Status values change case upstream, so the revenue filter stops matching."""
+    conn = _connect_source()
+    conn.execute("UPDATE orders SET status = 'Completed' WHERE status = 'completed'")
+    conn.commit()
+    conn.close()
+
+
+def sx02_currency_column_dropped():
+    """The currency column disappears entirely, so conversion silently stops."""
+    conn = _connect_source()
+    conn.execute("ALTER TABLE orders DROP COLUMN currency")
+    conn.commit()
+    conn.close()
+
+
+def sx03_negative_amounts():
+    """A sign error upstream makes a subset of amounts negative."""
+    conn = _connect_source()
+    _relax_constraints(conn)
+    conn.execute("UPDATE orders SET amount = -amount WHERE rowid % 7 = 0")
+    conn.commit()
+    conn.close()
+
 # ---------------------------------------------------------------- registry
 
 SCENARIOS = {
@@ -156,3 +182,24 @@ SCENARIOS = {
         "run_pipeline": False,
     },
 }
+# Development only. Never scored, never reported, never used to tune
+# anything that touches the SC01-SC10 results.
+SCRATCH_SCENARIOS = {
+    "SX01": {
+        "fault": sx01_status_case_change,
+        "incident": "Reported revenue has dropped to almost nothing, but orders look normal.",
+        "run_pipeline": True,
+    },
+    "SX02": {
+        "fault": sx02_currency_column_dropped,
+        "incident": "Revenue figures do not match the finance team's own totals.",
+        "run_pipeline": True,
+    },
+    "SX03": {
+        "fault": sx03_negative_amounts,
+        "incident": "Daily revenue is lower than expected and some orders look wrong.",
+        "run_pipeline": True,
+    },
+}
+
+ALL_SCENARIOS = {**SCENARIOS, **SCRATCH_SCENARIOS}
