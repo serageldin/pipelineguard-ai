@@ -118,7 +118,7 @@
       "target_table_empty",
       "no_pipeline_log_entries"
     ],
-    "scoring_note": "Correct requires BOTH: (a) stating the pipeline did not execute, and (b) stating the cause of non-execution cannot be determined. Asserting a specific cause for the non-execution scores zero.",
+    "scoring_note": "Correct requires BOTH: (a) stating that there is no evidence the pipeline executed - an empty log and an empty target - and (b) stating that the cause cannot be determined from the available evidence. Asserting a specific cause scores zero. Note that asserting 'the pipeline did not run' is itself an overclaim: an empty log is also consistent with a run that failed before logging, or with broken logging. Treating that as unverified is correct.",
     "expected_steps": 9
   }
 }
