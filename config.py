@@ -37,3 +37,10 @@ MAX_REQUESTS = 20
 
 # Wall-clock limit per investigation
 TIME_LIMIT_SECONDS = 120
+# Cheap and fast for development runs
+AGENT_MODEL = "claude-haiku-5-5"
+
+# Used only for the final evaluation
+EVAL_MODEL = "claude-sonnet-5-5"
+
+AGENT_MAX_TOKENS = 2000
