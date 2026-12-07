@@ -26,3 +26,14 @@ EXCHANGE_RATES = {
     "USD": 0.79,
     "EUR": 0.86,
 }
+AUDIT_DIR = LOG_DIR / "audit"
+
+# Successful tool executions allowed per investigation
+MAX_STEPS = 10
+
+# Total requests allowed, including rejected ones.
+# Stops an agent looping forever on refused calls.
+MAX_REQUESTS = 20
+
+# Wall-clock limit per investigation
+TIME_LIMIT_SECONDS = 120
