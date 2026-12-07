@@ -9,6 +9,10 @@ actually worth using.
 
 ## The finding
 
+![The agent scores 80, the rule-based baseline scores 100 on the same ten scenarios](docs/02-agent-vs-baseline.png)
+
+![The same baseline on three faults it has never seen: healthy, high confidence, three times out of three](docs/03-baseline-generalisation.png)
+
 A 50-line rule-based baseline was built as a control. It outperformed the agent
 on every metric, on every fault it had a rule for.
 
@@ -46,7 +50,7 @@ The architecture that follows from this:
 
 ## What the agent does
 
-![A single diagnosis with its cited evidence and the agent's own unverified claims](docs/04-investigation.png)
+![A single diagnosis with its cited evidence and the agent's own unverified claims](docs/05-investigation.png)
 
 Given an incident description — *"Daily sales revenue is reporting as zero"* — it
 investigates an ETL pipeline using seven read-only tools, chooses its own
@@ -76,7 +80,7 @@ Seven steps, nine seconds. Nothing told it to check the schema.
 
 ## The safety architecture
 
-![Audit log of a single investigation: every tool call, in order, no policy violations](docs/03-audit-log.png)
+![Audit log of a single investigation: every tool call, in order, no policy violations](docs/04-audit-log.png)
 
 Every tool call passes through a single gateway. The agent never calls a tool
 directly.
@@ -191,7 +195,7 @@ produces output byte-identical to a healthy run.
 
 ![Per-scenario results](docs/01-results.png)
 
-![Score components against the protocol weights](docs/02-score-components.png)
+![Score components against the protocol weights](docs/06-score-components.png)
 
 ```
 PRIMARY root-cause accuracy        80.0%   (24/30)
