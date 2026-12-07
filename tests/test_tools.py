@@ -66,7 +66,7 @@ def test_unknown_database_is_rejected():
 
 
 def test_unknown_table_is_rejected():
-    with pytest.raises(inv.ToolError):
+    with pytest.raises(inv.ToolExecutionError):
         inv.inspect_schema("source", "ground_truth")
 
 def test_pipeline_config_is_readable():

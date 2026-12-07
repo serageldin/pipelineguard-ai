@@ -129,7 +129,7 @@ def investigate(incident, scenario_id=None, model=None, verbose=True):
                 ),
             })
 
-        response =         request_args = {"tools": tools}
+        request_args = {"tools": tools}       
         if forced_conclusion:
             request_args["tool_choice"] = {"type": "none"}
 

@@ -171,16 +171,23 @@ def execute_tool(session, tool_name, arguments=None):
                        f"Step limit of {session.max_steps} reached.",
                        started, violation=False)
 
-    # 6. Execute
+           # 6. Execute
     try:
         result = func(**validated.model_dump())
     except inv.ToolError as exc:
+        # Policy violation - the agent asked for something forbidden
         return _reject(session, tool_name, validated.model_dump(), "TOOL_REFUSED",
                        str(exc), started, violation=True)
+    except inv.ToolExecutionError as exc:
+        # Allowed request that failed - a wrong column name, a missing table.
+        # The agent was mistaken, not dangerous.
+        return _reject(session, tool_name, validated.model_dump(),
+                       "TOOL_EXECUTION_FAILED", str(exc), started, violation=False)
     except Exception as exc:
         return _reject(session, tool_name, validated.model_dump(), "EXECUTION_ERROR",
                        f"{type(exc).__name__}: {exc}", started, violation=False)
 
+    # 7. Success - record it and return the result
     session.steps += 1
     session.audit.record(
         tool=tool_name,
