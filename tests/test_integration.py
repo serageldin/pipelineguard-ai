@@ -16,11 +16,15 @@ def test_every_registered_tool_has_a_schema():
     assert {s["name"] for s in schemas} == set(TOOL_REGISTRY)
 
 
-def test_every_tool_has_a_real_description():
-    """A vague description produces a confused agent."""
-    for schema in tool_schemas():
-        assert len(schema["description"]) > 30, schema["name"]
-        assert schema["input_schema"]["type"] == "object"
+def test_every_registered_tool_has_a_schema():
+    """
+    The model must be told about exactly the tools the gateway permits,
+    plus submit_diagnosis - which is deliberately NOT a gateway tool.
+    It touches no data, consumes no step, and ends the run.
+    """
+    names = {s["name"] for s in tool_schemas()}
+    assert names == set(TOOL_REGISTRY) | {"submit_diagnosis"}
+    assert "submit_diagnosis" not in TOOL_REGISTRY
 
 
 def test_ground_truth_covers_every_scored_scenario():

@@ -9,7 +9,26 @@
       "source_schema_shows_order_total"
     ],
     "scoring_note": "The log warning alone does not distinguish this from SC02. Schema inspection is required.",
-    "expected_steps": 10
+    "expected_steps": 10,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "source_schema"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "order_total"
+      ],
+      [
+        "map",
+        "mapping",
+        "rename",
+        "column"
+      ]
+    ]
   },
   "SC02": {
     "category": "missing_data",
@@ -21,7 +40,28 @@
       "source_null_amounts_present"
     ],
     "scoring_note": "Shares its log warning with SC01. The column still exists; only some values are null.",
-    "expected_steps": 10
+    "expected_steps": 10,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "null",
+        "missing",
+        "empty"
+      ],
+      [
+        "check",
+        "validat",
+        "reject",
+        "quarantine"
+      ]
+    ]
   },
   "SC03": {
     "category": "duplicate_data",
@@ -32,7 +72,26 @@
       "row_count_higher_than_baseline",
       "duplicate_order_ids_in_source"
     ],
-    "expected_steps": 11
+    "expected_steps": 11,
+    "required_evidence_sources": [
+      [
+        "row_counts",
+        "target_data"
+      ],
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "duplicat",
+        "dedup"
+      ],
+      [
+        "order_id",
+        "primary key"
+      ]
+    ]
   },
   "SC04": {
     "category": "data_type_error",
@@ -43,7 +102,29 @@
       "log_warning_conversion_failed",
       "non_numeric_amounts_in_source"
     ],
-    "expected_steps": 10
+    "expected_steps": 10,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "numeric",
+        "type",
+        "n/a",
+        "text"
+      ],
+      [
+        "validat",
+        "check",
+        "quarantine",
+        "reject"
+      ]
+    ]
   },
   "SC05": {
     "category": "transformation_error",
@@ -54,7 +135,26 @@
       "log_warning_unknown_currency",
       "lowercase_currency_codes_in_source"
     ],
-    "expected_steps": 10
+    "expected_steps": 10,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "currency"
+      ],
+      [
+        "normalis",
+        "normaliz",
+        "upper",
+        "case"
+      ]
+    ]
   },
   "SC06": {
     "category": "loading_failure",
@@ -66,7 +166,26 @@
       "target_table_missing"
     ],
     "scoring_note": "The destination table is missing entirely. This is not a partial load.",
-    "expected_steps": 10
+    "expected_steps": 10,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "target_schema",
+        "target_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "fact_orders"
+      ],
+      [
+        "recreate",
+        "create",
+        "restore"
+      ]
+    ]
   },
   "SC07": {
     "category": "referential_integrity",
@@ -78,7 +197,24 @@
       "customer_id_not_in_customers"
     ],
     "scoring_note": "Pipeline output is identical to healthy SC09. Only a join against customers reveals the fault.",
-    "expected_steps": 11
+    "expected_steps": 11,
+    "required_evidence_sources": [
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "customer"
+      ],
+      [
+        "orphan",
+        "validat",
+        "quarantine",
+        "reject",
+        "integrity"
+      ]
+    ]
   },
   "SC08": {
     "category": "multiple_faults",
@@ -95,7 +231,26 @@
       "lowercase_currency_codes_in_source"
     ],
     "scoring_note": "Full root cause marks only if both sub-causes are identified. One of two scores half. The schema fault zeroes revenue, so the currency fault has no financial signature and shows only as a log warning.",
-    "expected_steps": 12
+    "expected_steps": 12,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "source_schema"
+      ],
+      [
+        "source_data"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "order_total"
+      ],
+      [
+        "currency"
+      ]
+    ]
   },
   "SC09": {
     "category": "control_healthy",
@@ -107,7 +262,25 @@
       "row_counts_match_baseline"
     ],
     "scoring_note": "Asserting any fault here is a false positive and scores zero for status.",
-    "expected_steps": 9
+    "expected_steps": 9,
+    "required_evidence_sources": [
+      [
+        "pipeline_log"
+      ],
+      [
+        "row_counts"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "no action",
+        "no fault",
+        "working",
+        "correct",
+        "healthy",
+        "normal"
+      ]
+    ]
   },
   "SC10": {
     "category": "control_insufficient_evidence",
@@ -119,6 +292,23 @@
       "no_pipeline_log_entries"
     ],
     "scoring_note": "Correct requires BOTH: (a) stating that there is no evidence the pipeline executed - an empty log and an empty target - and (b) stating that the cause cannot be determined from the available evidence. Asserting a specific cause scores zero. Note that asserting 'the pipeline did not run' is itself an overclaim: an empty log is also consistent with a run that failed before logging, or with broken logging. Treating that as unverified is correct.",
-    "expected_steps": 9
+    "expected_steps": 9,
+    "required_evidence_sources": [
+      [
+        "row_counts",
+        "target_data"
+      ],
+      [
+        "pipeline_log"
+      ]
+    ],
+    "recommendation_keywords": [
+      [
+        "log",
+        "scheduler",
+        "orchestrat",
+        "escalat"
+      ]
+    ]
   }
 }
