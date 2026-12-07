@@ -118,8 +118,7 @@ SCENARIOS = {
     },
     "SC03": {
         "fault": sc03_duplicate_data,
-        "incident": "The reporting warehouse holds more orders than the source system.",
-        "run_pipeline": True,
+        "incident": "Order volumes and revenue are higher than expected for the period.",        "run_pipeline": True,
     },
     "SC04": {
         "fault": sc04_data_type_error,
