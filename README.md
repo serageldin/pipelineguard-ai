@@ -46,6 +46,8 @@ The architecture that follows from this:
 
 ## What the agent does
 
+![A single diagnosis with its cited evidence and the agent's own unverified claims](docs/04-investigation.png)
+
 Given an incident description — *"Daily sales revenue is reporting as zero"* — it
 investigates an ETL pipeline using seven read-only tools, chooses its own
 sequence of checks, and submits a structured diagnosis naming a root cause, the
@@ -73,6 +75,8 @@ Seven steps, nine seconds. Nothing told it to check the schema.
 ---
 
 ## The safety architecture
+
+![Audit log of a single investigation: every tool call, in order, no policy violations](docs/03-audit-log.png)
 
 Every tool call passes through a single gateway. The agent never calls a tool
 directly.
@@ -184,6 +188,10 @@ produces output byte-identical to a healthy run.
 ---
 
 ## Results
+
+![Per-scenario results](docs/01-results.png)
+
+![Score components against the protocol weights](docs/02-score-components.png)
 
 ```
 PRIMARY root-cause accuracy        80.0%   (24/30)
