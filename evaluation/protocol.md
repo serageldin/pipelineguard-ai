@@ -343,5 +343,5 @@ the demonstration.
 ---
 
 **Protocol version:** 2.0
-**Frozen on:** _(date of commit)_
-**Commit SHA:** _(recorded after commit)_
+**Frozen on:** 2026-12-07 16:14:38 +0000
+**Commit SHA:** `8d872fcfee46d5541ce888d51c86e176801d9d1d`
