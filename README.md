@@ -247,6 +247,11 @@ The failure mode is **category granularity, not comprehension.**
 
 Two of the thirty runs produced submissions that did not validate against the report schema and are scored zero. The headline weighted score of 80.75 includes them; the per-criterion means are taken over the 28 runs that produced a parseable report, which is why the weighted components sum to 86.51 rather than 80.75.
 
+The same failure is reproducible on the live page, which reports the validation error
+rather than presenting an answer it does not have:
+
+![A live run on SC03 where the agent sent an invalid evidence source and the report was rejected](docs/11-live-invalid-submission.png)
+
 - **10 scenarios, 30 runs, synthetic data, one pipeline.** A controlled prototype.
   Not evidence of enterprise reliability.
 - **The baseline comparison is rigged in the baseline's favour.** Its rules were
@@ -266,6 +271,23 @@ Two of the thirty runs produced submissions that did not validate against the re
 
 ---
 
+
+## The live investigation page
+
+A second Streamlit page runs the agent on a chosen scenario in front of you, under the
+same caps the evaluation used. It reads nothing from `evaluation/results/` and writes
+nothing to it, so a live run cannot alter a reported figure.
+
+![Scenario selection, the reported incident, and the step, request and time budgets](docs/07-live-setup.png)
+
+![The diagnosis with its cited evidence](docs/08-live-result.png)
+
+![The recommended fix, and the findings the agent explicitly did not verify](docs/09-live-recommendation.png)
+
+![Every tool call made during the live run, downloadable as a report](docs/10-live-audit-trail.png)
+
+The recommendation is text. **No repair is ever executed** — there is no tool that could
+execute one.
 ## Running it
 
 ```bash
